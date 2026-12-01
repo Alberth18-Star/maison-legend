@@ -1,0 +1,1071 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maison Legend - Control Avanzado</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { 
+            background-color: #0f172a; 
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            color: #f1f5f9;
+        }
+        
+        .app-header {
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            color: white;
+            padding: 24px;
+            border-radius: 16px;
+            margin-bottom: 24px;
+            border: 1px solid #334155;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3);
+        }
+
+        .card-custom { 
+            background: #1e293b;
+            border-radius: 16px; 
+            border: 1px solid #334155; 
+            padding: 24px;
+            margin-bottom: 24px;
+        }
+
+        .card-title-custom {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #f8fafc;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .form-control, .form-select {
+            border: 1px solid #475569;
+            border-radius: 10px;
+            padding: 10px 14px;
+            font-size: 0.95rem;
+            transition: all 0.2s;
+            background-color: #0f172a;
+            color: #f1f5f9;
+        }
+        .form-control:focus, .form-select:focus {
+            background-color: #0f172a;
+            color: #fff;
+            border-color: #818cf8;
+            box-shadow: 0 0 0 4px rgba(129, 140, 248, 0.15);
+        }
+        .form-control::placeholder { color: #64748b; }
+
+        .btn-primary-custom {
+            background: #6366f1;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            padding: 12px;
+            font-weight: 600;
+            transition: background 0.2s;
+        }
+        .btn-primary-custom:hover { background: #4f46e5; }
+
+        .text-muted {
+            --bs-text-opacity: 1;
+            color: rgb(65 145 215) !important;
+        }
+
+        .btn-success-custom {
+            background: #1d7475;
+            color: rgb(0, 0, 0);
+            border: none;
+            border-radius: 10px;
+            padding: 10px;
+            font-weight: 600;
+            transition: background 0.2s;
+        }
+        .btn-success-custom:hover { background: #059669; }
+
+        .btn-secondary-custom {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 8px;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+        .btn-secondary-custom:hover { background: rgba(255, 255, 255, 0.2); color: white; }
+
+        .btn-archive-custom {
+            background: linear-gradient(135deg, #455887 0%, #06d9cf 100%);
+            color: #0f172a;
+            border: none;
+            border-radius: 10px;
+            padding: 14px;
+            font-weight: 700;
+            transition: all 0.2s;
+            box-shadow: 0 4px 6px -1px rgba(245, 158, 11, 0.2);
+        }
+        .btn-archive-custom:hover { 
+            background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+            transform: translateY(-1px);
+        }
+
+        .btn-clear-ops-custom {
+            background: rgba(239, 68, 68, 0.15);
+            color: #f87171;
+            border: 1px solid rgba(239, 68, 68, 0.3);
+            border-radius: 10px;
+            padding: 10px;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+        .btn-clear-ops-custom:hover {
+            background: rgba(239, 68, 68, 0.3);
+            color: #fff;
+        }
+
+        .mini-box-finance {
+            background: rgba(15, 23, 42, 0.6);
+            border: 1px solid #334155;
+            border-radius: 12px;
+            padding: 12px;
+            text-align: center;
+        }
+
+        .box-stock-global {
+            background: linear-gradient(135deg, rgba(79, 70, 229, 0.25) 0%, rgba(99, 102, 241, 0.1) 100%);
+            border: 1px solid rgba(129, 140, 248, 0.3);
+            border-radius: 12px;
+            padding: 16px;
+            text-align: center;
+            box-shadow: inset 0 1px 0 rgba(255,255,255,0.05);
+        }
+
+        .progress-modern {
+            height: 8px;
+            background-color: #334155;
+            border-radius: 999px;
+            overflow: hidden;
+        }
+        .progress-bar-modern {
+            background: linear-gradient(90deg, #10b981 0%, #34d399 100%);
+            border-radius: 999px;
+        }
+
+        .badge-metodo { 
+            font-size: 0.75rem; 
+            background-color: #334155; 
+            color: #e2e8f0; 
+            padding: 4px 10px; 
+            border-radius: 6px;
+        }
+        .badge-destino { 
+            font-size: 0.75rem; 
+            padding: 4px 10px; 
+            border-radius: 6px; 
+            font-weight: 600; 
+        }
+        .bg-ganancia { background-color: rgba(16, 185, 129, 0.2); color: #34d399; }
+        .bg-inversion { background-color: rgba(56, 189, 248, 0.2); color: #38bdf8; }
+        .bg-obsequio { background-color: rgba(168, 85, 247, 0.2); color: #c084fc; }
+        
+        .txt-fecha { font-size: 0.75rem; color: #94a3b8; margin-top: 4px; }
+
+        .list-item-custom {
+            border: 1px solid #334155;
+            border-radius: 12px;
+            margin-bottom: 8px;
+            padding: 14px;
+            background: #1e293b;
+        }
+        .stock-tag {
+            font-size: 0.75rem;
+            background-color: #334155;
+            color: #e2e8f0;
+            padding: 6px 10px;
+            border-radius: 8px;
+            border: 1px solid #475569;
+            display: inline-flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+        .box-cajas-info {
+            background: rgba(245, 158, 11, 0.1);
+            border: 1px solid rgba(245, 158, 11, 0.25);
+        }
+        .btn-sugerencia {
+            font-size: 0.75rem;
+            background-color: rgba(99, 102, 241, 0.15);
+            color: #a5b4fc;
+            border: 1px solid rgba(129, 140, 248, 0.3);
+            padding: 3px 8px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .btn-sugerencia:hover {
+            background-color: rgba(99, 102, 241, 0.3);
+            color: #fff;
+        }
+
+        .box-historial-guardado {
+            background: #0f172a;
+            border: 1px solid #334155;
+            border-radius: 12px;
+            padding: 12px;
+            margin-bottom: 10px;
+        }
+
+        .deudor-tag-cierre {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(239, 68, 68, 0.1);
+            border: 1px solid rgba(239, 68, 68, 0.2);
+            padding: 2px 8px;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            margin: 2px;
+        }
+
+        .btn-check-cierre {
+            background: #10b981;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            padding: 0px 5px;
+            font-size: 0.7rem;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background 0.2s;
+        }
+        .btn-check-cierre:hover {
+            background: #059669;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container py-4" style="max-width: 640px;">
+    
+    <!-- HEADER APP -->
+    <div class="app-header">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h4 class="m-0 fw-bold">👑 Maison Legend</h4>
+            <span class="badge bg-dark text-light px-3 py-2 rounded-pill border border-secondary" style="font-size: 0.8rem;">Modo Oscuro Pro</span>
+        </div>
+
+        <!-- CONFIGURADOR DE METAS -->
+        <div class="row g-2 mb-4 p-3 rounded-4" style="background: rgba(0,0,0,0.3);">
+            <div class="col-6">
+                <label class="form-label text-white-50 small mb-1">Meta Base (Bs.)</label>
+                <input type="number" id="inputMeta" class="form-control form-control-sm border-0 text-white bg-dark text-center fw-bold" placeholder="Ej. 20000">
+            </div>
+            <div class="col-6">
+                <label class="form-label text-white-50 small mb-1">Meta Info ($)</label>
+                <input type="number" id="inputMetaUsd" class="form-control form-control-sm border-0 text-white bg-dark text-center fw-bold" placeholder="Ej. 200">
+            </div>
+            <div class="col-12 mt-2">
+                <button class="btn btn-sm btn-secondary-custom w-100 py-1" onclick="actualizarMetas()">Establecer Objetivos</button>
+            </div>
+        </div>
+
+        <!-- CAJAS DE FLUJO DE CAJA -->
+        <div class="row g-2 mb-3">
+            <div class="col-6">
+                <div class="mini-box-finance">
+                    <span class="text-info d-block fw-semibold mb-2" style="font-size: 0.7rem;">BOLÍVARES REALES (Bs.)</span>
+                    <div class="mb-1"><small class="text-white-50">Inversión:</small> <span class="d-block fw-bold text-white" id="txtFondoInversion">0,00 Bs.</span></div>
+                    <div><small class="text-white-50">Ganancia:</small> <span class="d-block fw-bold text-success" id="txtFondoGanancia">0,00 Bs.</span></div>
+                </div>
+            </div>
+            <div class="col-6">
+                <div class="mini-box-finance">
+                    <span class="text-warning d-block fw-semibold mb-2" style="font-size: 0.7rem;">DÓLARES REALES ($)</span>
+                    <div class="mb-1"><small class="text-white-50">Inversión:</small> <span class="d-block fw-bold text-white" id="txtInversionUsd">$0,00</span></div>
+                    <div><small class="text-white-50">Ganancia:</small> <span class="d-block fw-bold text-success" id="txtGananciaUsd">$0,00</span></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- CANTIDAD DE STOCK TOTAL Y VALOR COMERCIAL -->
+        <div class="row g-2 mb-3">
+            <div class="col-12">
+                <div class="box-stock-global">
+                    <div class="fs-4 fw-bold text-white mb-1">
+                        📦 Te quedan: <span class="text-warning" id="txtStockGlobal">0</span> relojes
+                    </div>
+                    <div class="small text-white-50">
+                        Valor total en almacén: <span class="text-success fw-bold" id="txtValorInventarioGlobal">$0,00</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PROGRESO -->
+        <div class="mt-3 pt-2 border-top border-secondary">
+            <div class="d-flex justify-content-between small text-white-50 mb-1" style="font-size: 0.75rem;">
+                <span>Progreso de Inversión (Bs):</span>
+                <span id="txtPorcentajeDual" class="fw-bold text-white">0%</span>
+            </div>
+            <div class="progress-modern">
+                <div id="barraProgreso" class="progress-bar-modern h-100" style="width: 0%"></div>
+            </div>
+        </div>
+
+        <div class="mt-3 d-flex justify-content-between align-items-center bg-danger bg-opacity-10 p-2 rounded-3 border border-danger border-opacity-25">
+            <span class="small text-white-50">Total por Cobrar (Cuentas pendientes):</span>
+            <span class="text-danger fw-bold fs-6" id="txtTotalDeudaUsd">$0,00</span>
+        </div>
+    </div>
+
+    <!-- SECCIÓN DE BOTONES DE CONTROL DE HISTORIAL -->
+    <div class="d-flex flex-column gap-2 mb-4">
+        <button class="btn-archive-custom w-100 d-flex align-items-center justify-content-center gap-2 fs-5" onclick="guardarHistorialCiclo()">
+            💾 Guardar Historial del Ciclo Actual
+        </button>
+        <button class="btn-clear-ops-custom w-100 d-flex align-items-center justify-content-center gap-2" onclick="limpiarMovimientosOperativos()">
+            🧹 Reiniciar Ciclo Operativo (Limpiar Ventas, Deudas y Stocks)
+        </button>
+    </div>
+
+    <!-- CONTROL DE STOCK E INVENTARIO -->
+    <div class="card-custom">
+        <div class="card-title-custom">📦 Cargar Inventario / Sumar a Stock Existente</div>
+        
+        <!-- Registro / Recarga de Relojes -->
+        <div class="row g-2 pb-3 mb-3 border-bottom border-secondary border-opacity-50">
+            <div class="col-12">
+                <small class="text-info fw-bold d-block mb-1">✚ REGISTRAR MODELO O USAR ACCESO RÁPIDO</small>
+                <div class="mb-2 d-flex flex-wrap gap-1">
+                    <span class="btn-sugerencia" onclick="cargarNombreRapido('Relojes de Metal')">⌚ Metal</span>
+                    <span class="btn-sugerencia" onclick="cargarNombreRapido('Relojes Digitales')">⌚ Digitales</span>
+                </div>
+            </div>
+            <div class="col-12 col-sm-5">
+                <input type="text" id="stockModelo" class="form-control" placeholder="Nombre del modelo">
+            </div>
+            <div class="col-6 col-sm-3">
+                <input type="number" id="stockCantidad" class="form-control text-center" placeholder="Cant. nueva" min="1">
+            </div>
+            <div class="col-6 col-sm-4">
+                <input type="number" id="stockPrecioUsd" class="form-control text-center" placeholder="Precio venta ($)" min="0.1" step="0.01">
+            </div>
+            <div class="col-12 mt-2">
+                <button type="button" class="btn-success-custom w-100 py-2" onclick="agregarInventario()">+ Registrar / Sumar a Existencia</button>
+            </div>
+        </div>
+
+        <!-- Registro de Cajas -->
+        <div class="row g-2">
+            <div class="col-12"><small class="text-warning fw-bold d-block mb-1">✚ REGISTRAR CAJAS DE RELOJES</small></div>
+            <div class="col-6">
+                <input type="number" id="cajasCantidad" class="form-control text-center" placeholder="Cantidad de Cajas" min="1">
+            </div>
+            <div class="col-6">
+                <input type="number" id="cajasPrecioUsd" class="form-control text-center" placeholder="Precio por Caja ($)" min="0.1" step="0.01">
+            </div>
+            <div class="col-12 mt-2">
+                <button type="button" class="btn btn-warning btn-sm w-100 fw-bold py-2 text-dark" onclick="agregarCajasInventario()">+ Cargar Stock de Cajas</button>
+            </div>
+        </div>
+
+        <!-- Tags de Disponibilidad -->
+        <div class="mt-4">
+            <small class="text-white-50 d-block mb-2 fw-semibold">Disponibilidad y Precios en Almacén:</small>
+            <div id="listaInventario" class="d-flex flex-wrap gap-2"></div>
+        </div>
+    </div>
+
+    <!-- REGISTRO DE VENTAS Y SALIDAS -->
+    <div class="card-custom">
+        <div class="card-title-custom">✨ Nueva Salida (Venta u Obsequio)</div>
+        <form id="formVenta">
+            <div class="mb-3">
+                <label class="form-label small fw-semibold text-secondary mb-1">Modelo saliente</label>
+                <select id="modelo" class="form-select" onchange="autoCalcularMontoVenta()" required></select>
+            </div>
+            <div class="row g-2 mb-3">
+                <div class="col-8">
+                    <label class="form-label small fw-semibold text-secondary mb-1">Cliente / Beneficiario</label>
+                    <input type="text" id="cliente" class="form-control" placeholder="Nombre completo" required>
+                </div>
+                <div class="col-4">
+                    <label class="form-label small fw-semibold text-secondary mb-1">Cantidad</label>
+                    <input type="number" id="cantidad" class="form-control text-center" value="1" min="1" oninput="autoCalcularMontoVenta()" required>
+                </div>
+            </div>
+
+            <!-- ADICIÓN DE CAJA -->
+            <div class="mb-3">
+                <label class="form-label small fw-bold text-warning mb-1">🎁 ¿Incluye Caja?</label>
+                <select id="usoCaja" class="form-select" onchange="autoCalcularMontoVenta()">
+                    <option value="no">No, sin caja</option>
+                    <option value="si">Sí, cobrada (+ precio de caja)</option>
+                    <option value="cortesia">🎁 Sí, de regalo / cortesía ($0.00)</option>
+                </select>
+            </div>
+            
+            <div class="mb-3">
+                <label class="form-label small fw-semibold text-secondary mb-1">Estado comercial</label>
+                <select id="condicion" class="form-select" onchange="alternarCamposForm()">
+                    <option value="pago_completo">Pago Completo (Inmediato)</option>
+                    <option value="debe">Debe (Se anota como deuda en $)</option>
+                    <option value="regalo">🎁 Todo es Regalo / Obsequio (Valor $0)</option>
+                </select>
+            </div>
+
+            <div class="mb-3" id="divMetodo">
+                <label class="form-label small fw-semibold text-secondary mb-1">Método de pago recibido</label>
+                <select id="metodo" class="form-select" onchange="alternarCamposForm()">
+                    <option value="Pago Móvil">Pago Móvil (Bs.)</option>
+                    <option value="Efectivo Bs.">Efectivo Bs.</option>
+                    <option value="Transferencia">Transferencia (Bs.)</option>
+                    <option value="Efectivo $">Efectivo $</option>
+                </select>
+            </div>
+
+            <!-- ENTRADAS DE DINERO -->
+            <div class="row g-2 mb-3" id="contenedorPrecios">
+                <div class="col-6" id="colBsReal">
+                    <label class="form-label small fw-bold text-success mb-1">Monto Cobrado (Bs.)</label>
+                    <input type="number" id="montoInput" class="form-control" placeholder="0.00" step="0.01">
+                </div>
+                <div class="col-6" id="colUsdReal">
+                    <label class="form-label small fw-bold text-warning mb-1" id="labelEqUsd">Valor Total Calculado ($)</label>
+                    <input type="number" id="montoUsdInput" class="form-control" placeholder="0.00" step="0.01" required>
+                </div>
+            </div>
+
+            <div class="mb-4" id="divDestino">
+                <label class="form-label small fw-bold text-secondary">Destino del Flujo</label>
+                <select id="destinoDinero" class="form-select">
+                    <option value="inversion">Reinversión (Fondo Base)</option>
+                    <option value="ganancia">Ganancia Directa</option>
+                </select>
+            </div>
+
+            <button type="submit" class="btn-primary-custom w-100" id="btnProcesar">Procesar Operación</button>
+        </form>
+    </div>
+
+    <!-- SECCIÓN DE CUENTAS POR COBRAR (DEUDORES) -->
+    <div class="card-custom">
+        <div class="card-title-custom text-danger">⚠️ Cuentas por Cobrar (Deudores $)</div>
+        <div id="listaDeudores" class="d-flex flex-column"></div>
+    </div>
+
+    <!-- HISTORIAL GENERAL DE MOVIMIENTOS -->
+    <div class="card-custom">
+        <div class="card-title-custom text-secondary">📋 Historial de Movimientos (Ventas/Pagos)</div>
+        <div id="historialVentas" class="d-flex flex-column"></div>
+    </div>
+
+    <!-- HISTORIAL DE CIERRES GUARDADOS -->
+    <div class="card-custom border-warning border-opacity-25">
+        <div class="card-title-custom text-warning">📁 Cierres de Ciclo Registrados</div>
+        <div id="historialCierresGuardados" class="d-flex flex-column"></div>
+        <div class="mt-3 pt-2 text-center border-top border-secondary">
+            <button class="btn btn-sm btn-link text-danger text-decoration-none fw-medium small" onclick="limpiarCierresGuardados()">🗑️ Borrar solo los cierres guardados</button>
+        </div>
+    </div>
+
+</div>
+
+<script>
+    const inventarioInicialBase = {
+        "Relojes de Metal": { stock: 0, precio: 0 },
+        "Relojes Digitales": { stock: 0, precio: 0 }
+    };
+
+    let ventas = JSON.parse(localStorage.getItem('ventas_relojes_solo_bs')) || [];
+    let inventario = JSON.parse(localStorage.getItem('inventario_relojes')) || { ...inventarioInicialBase };
+    let inventarioCajas = JSON.parse(localStorage.getItem('inventario_cajas')) || { stock: 0, precio: 0 };
+    let cierresGuardados = JSON.parse(localStorage.getItem('historial_cierres')) || [];
+    
+    let metaBs = parseFloat(localStorage.getItem('meta_solo_bs')) || 5000;
+    let metaUsd = parseFloat(localStorage.getItem('meta_usd_relojes')) || 100;
+
+    let globalFondoInversionBs = 0;
+    let globalFondoInversionUsd = 0;
+    let globalFondoGananciaBs = 0;
+    let globalFondoGananciaUsd = 0;
+    let globalUnidadesStockGlobal = 0;
+    let globalListaDeudoresActivos = [];
+
+    function formatearMonto(numero) {
+        return new Intl.NumberFormat('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(numero);
+    }
+
+    function formatearEntero(numero) {
+        return new Intl.NumberFormat('de-DE', { maximumFractionDigits: 0 }).format(numero);
+    }
+
+    function obtenerFechaHoraActual() {
+        const ahora = new Date();
+        return `${ahora.toLocaleDateString()} - ${ahora.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}`;
+    }
+
+    function cargarNombreRapido(nombre) {
+        document.getElementById('stockModelo').value = nombre;
+        if(inventario[nombre] && inventario[nombre].precio > 0) {
+            document.getElementById('stockPrecioUsd').value = inventario[nombre].precio;
+        }
+        document.getElementById('stockCantidad').focus();
+    }
+
+    function actualizarSelectModelos() {
+        const select = document.getElementById('modelo');
+        select.innerHTML = '';
+        
+        Object.keys(inventario).forEach(m => {
+            select.innerHTML += `<option value="${m}">${m} (Stock: ${inventario[m].stock} | $${inventario[m].precio})</option>`;
+        });
+        autoCalcularMontoVenta();
+    }
+
+    function autoCalcularMontoVenta() {
+        const modeloSeleccionado = document.getElementById('modelo').value;
+        const cantidad = parseInt(document.getElementById('cantidad').value) || 1;
+        const montoUsdInput = document.getElementById('montoUsdInput');
+        const condicion = document.getElementById('condicion').value;
+        const usoCaja = document.getElementById('usoCaja').value;
+
+        if (condicion === 'regalo') {
+            montoUsdInput.value = "0.00";
+            return;
+        }
+
+        let totalCalculado = 0;
+
+        if (modeloSeleccionado && inventario[modeloSeleccionado]) {
+            const precioUnitario = inventario[modeloSeleccionado].precio || 0;
+            totalCalculado += (precioUnitario * cantidad);
+        }
+
+        if (usoCaja === 'si') {
+            totalCalculado += (inventarioCajas.precio * cantidad);
+        }
+
+        montoUsdInput.value = totalCalculado.toFixed(2);
+    }
+
+    function agregarInventario() {
+        let modeloInput = document.getElementById('stockModelo').value.trim();
+        const cantInput = parseInt(document.getElementById('stockCantidad').value);
+        const precioInput = parseFloat(document.getElementById('stockPrecioUsd').value);
+
+        if (!modeloInput) {
+            alert("Por favor escribe o selecciona una categoría/modelo de reloj.");
+            return;
+        }
+        if (isNaN(cantInput) || cantInput <= 0 || isNaN(precioInput) || precioInput <= 0) {
+            alert("Introduce una cantidad y precio en dólares correctos.");
+            return;
+        }
+
+        if (!inventario[modeloInput]) {
+            inventario[modeloInput] = { stock: 0, precio: 0 };
+        }
+
+        inventario[modeloInput].stock += cantInput;
+        inventario[modeloInput].precio = precioInput;
+
+        localStorage.setItem('inventario_relojes', JSON.stringify(inventario));
+        
+        document.getElementById('stockModelo').value = '';
+        document.getElementById('stockCantidad').value = '';
+        document.getElementById('stockPrecioUsd').value = '';
+        
+        alert(`🔄 Stock actualizado con éxito para: "${modeloInput}"`);
+        actualizarSelectModelos();
+        renderizar();
+    }
+
+    function agregarCajasInventario() {
+        const cant = parseInt(document.getElementById('cajasCantidad').value);
+        const precio = parseFloat(document.getElementById('cajasPrecioUsd').value);
+
+        if (isNaN(cant) || cant <= 0 || isNaN(precio) || precio <= 0) {
+            alert("Introduce cantidades y precios válidos para las cajas.");
+            return;
+        }
+
+        inventarioCajas.stock += cant;
+        inventarioCajas.precio = precio;
+
+        localStorage.setItem('inventario_cajas', JSON.stringify(inventarioCajas));
+
+        document.getElementById('cajasCantidad').value = '';
+        document.getElementById('cajasPrecioUsd').value = '';
+
+        alert("¡Cajas agregadas al stock con éxito!");
+        autoCalcularMontoVenta();
+        renderizar();
+    }
+
+    function alternarCamposForm() {
+        const condicion = document.getElementById('condicion').value;
+        const divMetodo = document.getElementById('divMetodo');
+        const divDestino = document.getElementById('divDestino');
+        const colBsReal = document.getElementById('colBsReal');
+        const colUsdReal = document.getElementById('colUsdReal');
+        const labelEqUsd = document.getElementById('labelEqUsd');
+        const montoInput = document.getElementById('montoInput');
+        const montoUsdInput = document.getElementById('montoUsdInput');
+
+        if (condicion === 'pago_completo') {
+            divMetodo.style.display = "block";
+            divDestino.style.display = "block";
+            colUsdReal.style.display = "block";
+            montoUsdInput.removeAttribute('disabled');
+            
+            const metodo = document.getElementById('metodo').value;
+            if (metodo === 'Efectivo $') {
+                colBsReal.style.display = "none";
+                montoInput.removeAttribute('required');
+                labelEqUsd.innerText = "Monto Recibido ($)";
+            } else {
+                colBsReal.style.display = "block";
+                montoInput.setAttribute('required', 'required');
+                labelEqUsd.innerText = "Equivalente Cobrado ($)";
+            }
+        } else if (condicion === 'debe') {
+            divMetodo.style.display = "none";
+            divDestino.style.display = "none";
+            colBsReal.style.display = "none";
+            colUsdReal.style.display = "block";
+            montoUsdInput.removeAttribute('disabled');
+            montoInput.removeAttribute('required');
+            labelEqUsd.innerText = "Precio Total (Deuda $)";
+        } else if (condicion === 'regalo') {
+            divMetodo.style.display = "none";
+            divDestino.style.display = "none";
+            colBsReal.style.display = "none";
+            colUsdReal.style.display = "none";
+            montoInput.removeAttribute('required');
+            montoUsdInput.setAttribute('disabled', 'disabled');
+        }
+        autoCalcularMontoVenta();
+    }
+
+    function actualizarMetas() {
+        metaBs = parseFloat(document.getElementById('inputMeta').value) || 0;
+        metaUsd = parseFloat(document.getElementById('inputMetaUsd').value) || 0;
+        localStorage.setItem('meta_solo_bs', metaBs);
+        localStorage.setItem('meta_usd_relojes', metaUsd);
+        alert("¡Objetivos financieros guardados!");
+        renderizar();
+    }
+
+    function guardarHistorialCiclo() {
+        if(confirm("¿Deseas guardar los datos actuales de este ciclo en el historial del LocalStorage?")) {
+            const timestampBase = Date.now();
+            
+            // MAPEO CORREGIDO: Estructuración de IDs relacionales completamente únicos
+            const deudoresMapeados = globalListaDeudoresActivos.map((d, index) => ({
+                idDeudor: `d_${timestampBase}_${index}_${d.cliente.replace(/\s+/g, '_')}`,
+                cliente: d.cliente,
+                debeUsd: d.debeUsd
+            }));
+
+            const nuevoCierre = {
+                id: timestampBase,
+                fecha: obtenerFechaHoraActual(),
+                inversionBs: globalFondoInversionBs,
+                inversionUsd: globalFondoInversionUsd,
+                gananciaBs: globalFondoGananciaBs,
+                gananciaUsd: globalFondoGananciaUsd,
+                metaBsCierre: metaBs,
+                metaUsdCierre: metaUsd,
+                relojesRestantes: globalUnidadesStockGlobal,
+                deudores: deudoresMapeados
+            };
+
+            cierresGuardados.push(nuevoCierre);
+            localStorage.setItem('historial_cierres', JSON.stringify(cierresGuardados));
+            alert("¡Estado del ciclo guardado exitosamente!");
+            renderizar();
+        }
+    }
+
+    function saldarDeudaCierreArchivado(closureId, deudorId, nombreCliente) {
+        if (confirm(`¿Confirmas que ${nombreCliente} ya pagó la deuda de este ciclo guardado? Se quitará de la lista.`)) {
+            const closureIndex = cierresGuardados.findIndex(c => c.id === closureId);
+            if (closureIndex !== -1) {
+                // FILTRADO CORREGIDO: Elimina selectivamente usando el ID único en string
+                cierresGuardados[closureIndex].deudores = cierresGuardados[closureIndex].deudores.filter(d => d.idDeudor !== deudorId);
+                
+                localStorage.setItem('historial_cierres', JSON.stringify(cierresGuardados));
+                renderizar();
+            }
+        }
+    }
+
+    function limpiarMovimientosOperativos() {
+        const mensaje = "⚠️ ¿Estás seguro de que quieres REINICIAR el ciclo operativo?\n\nEsto dejará en CERO las cajas de dinero (Bs/USD), vaciará el historial de ventas, la lista de deudores y REINICIARÁ LOS STOCKS de relojes y cajas a 0.\n\n🔒 El historial de cierres guardados abajo NO se eliminará.";
+        if(confirm(mensaje)) {
+            ventas = [];
+            localStorage.removeItem('ventas_relojes_solo_bs');
+            
+            inventario = {
+                "Relojes de Metal": { stock: 0, precio: 0 },
+                "Relojes Digitales": { stock: 0, precio: 0 }
+            };
+            localStorage.setItem('inventario_relojes', JSON.stringify(inventario));
+
+            inventarioCajas = { stock: 0, precio: 0 };
+            localStorage.setItem('inventario_cajas', JSON.stringify(inventarioCajas));
+
+            alert("🧹 Ciclo operativo reiniciado. Cajas en cero y stocks listos para reabastecer.");
+            actualizarSelectModelos();
+            renderizar();
+        }
+    }
+
+    function limpiarCierresGuardados() {
+        if(confirm("⚠️ ¿Seguro que deseas borrar el registro de cierres archivados? Las ventas e inventarios actuales no se tocarán.")) {
+            localStorage.removeItem('historial_cierres');
+            cierresGuardados = [];
+            renderizar();
+        }
+    }
+
+    document.getElementById('formVenta').addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        const modelo = document.getElementById('modelo').value;
+        const cliente = document.getElementById('cliente').value;
+        const cantidad = parseInt(document.getElementById('cantidad').value) || 1;
+        const condicion = document.getElementById('condicion').value;
+        const usoCaja = document.getElementById('usoCaja').value;
+        
+        if (!modelo || !inventario[modelo]) {
+            alert("Por favor introduce inventario primero.");
+            return;
+        }
+        if (inventario[modelo].stock < cantidad) {
+            alert(`No posees suficiente stock de relojes. Disponible: ${inventario[modelo].stock}`);
+            return;
+        }
+
+        if ((usoCaja === 'si' || usoCaja === 'cortesia') && inventarioCajas.stock < cantidad) {
+            alert(`No hay suficientes cajas en stock. Disponibles: ${inventarioCajas.stock}`);
+            return;
+        }
+
+        const precioOriginalUnitario = inventario[modelo].precio;
+        const valorUsd = condicion === 'regalo' ? 0 : parseFloat(document.getElementById('montoUsdInput').value);
+        const valorBs = (condicion === 'regalo' || condicion === 'debe') ? 0 : (parseFloat(document.getElementById('montoInput').value) || 0);
+
+        const nuevaVenta = {
+            id: Date.now(),
+            modelo: modelo,
+            cliente: cliente,
+            cantidad: cantidad,
+            usoCaja: usoCaja,
+            estado: condicion === 'regalo' ? 'Obsequio' : (condicion === 'pago_completo' ? 'Cancelado' : 'Pendiente'),
+            deudaOriginalUsd: condicion === 'debe' ? valorUsd : 0,
+            deudaUsd: condicion === 'debe' ? valorUsd : 0,
+            precioRegaloComercial: condicion === 'regalo' ? ((precioOriginalUnitario + (usoCaja === 'si' ? Math.max(0, inventarioCajas.precio) : 0)) * cantidad) : 0,
+            pagos: []
+        };
+
+        if (condicion === 'pago_completo') {
+            const metodoSeleccionado = document.getElementById('metodo').value;
+            nuevaVenta.pagos.push({
+                monto: metodoSeleccionado === 'Efectivo $' ? valorUsd : valorBs,
+                montoUsd: valorUsd,
+                moneda: metodoSeleccionado === 'Efectivo $' ? 'USD' : 'BS',
+                metodo: metodoSeleccionado,
+                destino: document.getElementById('destinoDinero').value,
+                fecha: obtenerFechaHoraActual()
+            });
+        } else if (condicion === 'regalo') {
+            nuevaVenta.pagos.push({
+                monto: 0,
+                montoUsd: 0,
+                moneda: 'USD',
+                metodo: 'Ninguno (Cortesía)',
+                destino: 'regalo',
+                fecha: obtenerFechaHoraActual()
+            });
+        }
+
+        inventario[modelo].stock -= cantidad;
+
+        if (usoCaja === 'si' || usoCaja === 'cortesia') {
+            inventarioCajas.stock -= cantidad;
+        }
+
+        localStorage.setItem('inventario_relojes', JSON.stringify(inventario));
+        localStorage.setItem('inventario_cajas', JSON.stringify(inventarioCajas));
+
+        ventas.push(nuevaVenta);
+        localStorage.setItem('ventas_relojes_solo_bs', JSON.stringify(ventas));
+        
+        this.reset();
+        document.getElementById('cantidad').value = "1";
+        document.getElementById('usoCaja').value = "no";
+        actualizarSelectModelos();
+        alternarCamposForm();
+        renderizar();
+    });
+
+    function liquidarDeuda(id) {
+        const venta = ventas.find(v => v.id === id);
+        if (!venta) return;
+
+        const tipoCobro = prompt(`El cliente ${venta.cliente} debe: $${formatearMonto(venta.deudaUsd)}\n\nEscribe '1' para PAGO PARCIAL (Abono)\nEscribe '2' para PAGO TOTAL (Saldar)`, "2");
+        if (tipoCobro !== '1' && tipoCobro !== '2') return;
+
+        const metodo = prompt("¿Cómo paga?\n1 - Pago Móvil (Bs.)\n2 - Efectivo Bs.\n3 - Efectivo $", "1");
+        let metodoTexto = "Pago Móvil";
+        let moneda = "BS";
+        if (metodo === '2') metodoTexto = "Efectivo Bs.";
+        if (metodo === '3') { metodoTexto = "Efectivo $"; moneda = "USD"; }
+
+        let montoRecibidoReal = 0;
+        let montoRecibidoEquivUsd = 0;
+
+        if (moneda === 'BS') {
+            montoRecibidoReal = parseFloat(prompt("¿Cuántos Bolívares (Bs.) estás cobrando físicamente?"));
+            montoRecibidoEquivUsd = parseFloat(prompt("¿A cuántos Dólares ($) equivale ese monto cobrado en Bs.?"));
+        } else {
+            montoRecibidoReal = parseFloat(prompt("¿Cuántos Dólares ($) en efectivo estás cobrando?"));
+            montoRecibidoEquivUsd = montoRecibidoReal;
+        }
+
+        if (isNaN(montoRecibidoReal) || montoRecibidoReal <= 0 || isNaN(montoRecibidoEquivUsd) || montoRecibidoEquivUsd <= 0) return;
+
+        const seleccionDestino = prompt("¿Destino del dinero?\n1 - REINVERSIÓN\n2 - GANANCIA:", "1");
+        let destino = seleccionDestino === '2' ? 'ganancia' : 'inversion';
+
+        if(!venta.pagos) venta.pagos = [];
+
+        venta.pagos.push({
+            monto: montoRecibidoReal,
+            montoUsd: montoRecibidoEquivUsd,
+            moneda: moneda,
+            metodo: `${metodoTexto} (${tipoCobro === '1' ? 'Abono' : 'Final'})`,
+            destino: destino,
+            fecha: obtenerFechaHoraActual()
+        });
+
+        if (tipoCobro === '2') {
+            venta.deudaUsd = 0;
+            venta.estado = 'Cancelado';
+        } else {
+            venta.deudaUsd = Math.max(0, venta.deudaUsd - montoRecibidoEquivUsd);
+            if(venta.deudaUsd === 0) venta.estado = 'Cancelado';
+        }
+
+        localStorage.setItem('ventas_relojes_solo_bs', JSON.stringify(ventas));
+        renderizar();
+    }
+
+    function renderizar() {
+        document.getElementById('inputMeta').value = metaBs;
+        document.getElementById('inputMetaUsd').value = metaUsd;
+        
+        const listaDeudores = document.getElementById('listaDeudores');
+        const historialVentas = document.getElementById('historialVentas');
+        const listaInventario = document.getElementById('listaInventario');
+        const historialCierresGuardados = document.getElementById('historialCierresGuardados');
+        
+        listaDeudores.innerHTML = '';
+        historialVentas.innerHTML = '';
+        listaInventario.innerHTML = '';
+        historialCierresGuardados.innerHTML = '';
+
+        let valorInventarioGlobal = 0;
+        globalUnidadesStockGlobal = 0;
+        globalListaDeudoresActivos = [];
+
+        Object.keys(inventario).forEach(m => {
+            const item = inventario[m];
+            const valorPorModelo = item.stock * item.precio;
+            valorInventarioGlobal += valorPorModelo;
+            globalUnidadesStockGlobal += item.stock;
+
+            listaInventario.innerHTML += `
+                <span class="stock-tag">
+                    <span><b>⌚ ${m}</b></span>
+                    <small class="text-white-50">Stock: ${item.stock} u. | $${formatearMonto(item.precio)}</small>
+                </span>`;
+        });
+
+        const valorCajasTotal = inventarioCajas.stock * inventarioCajas.precio;
+        valorInventarioGlobal += valorCajasTotal;
+
+        listaInventario.innerHTML += `
+            <span class="stock-tag box-cajas-info text-warning">
+                <span><b>📦 Cajas de Reloj</b></span>
+                <small class="text-white">Stock: ${inventarioCajas.stock} u. | $${formatearMonto(inventarioCajas.precio)}</small>
+            </span>`;
+        
+        document.getElementById('txtStockGlobal').innerText = globalUnidadesStockGlobal;
+        document.getElementById('txtValorInventarioGlobal').innerText = `$${formatearMonto(valorInventarioGlobal)}`;
+
+        let fondoInversionBs = 0; let fondoGananciaBs = 0;
+        let fondoInversionUsd = 0; let fondoGananciaUsd = 0;
+        let acumuladoDeudaUsd = 0;
+
+        ventas.forEach(v => {
+            let listadoPagos = v.pagos || [];
+
+            listadoPagos.forEach(p => {
+                if (p.destino === 'regalo') return;
+
+                if (p.moneda === 'USD') {
+                    if (p.destino === 'ganancia') fondoGananciaUsd += p.montoUsd;
+                    else fondoInversionUsd += p.montoUsd;
+                } else {
+                    if (p.destino === 'ganancia') {
+                        fondoGananciaBs += p.monto;
+                        fondoGananciaUsd += p.montoUsd;
+                    } else {
+                        fondoInversionBs += p.monto;
+                        fondoInversionUsd += p.montoUsd;
+                    }
+                }
+            });
+
+            let textoCajaInfo = "";
+            if (v.usoCaja === 'si') textoCajaInfo = " + Caja Cobrada";
+            if (v.usoCaja === 'cortesia') textoCajaInfo = " + Caja de Regalo 🎁";
+
+            if (v.estado === 'Pendiente' && v.deudaUsd > 0) {
+                acumuladoDeudaUsd += v.deudaUsd;
+                
+                globalListaDeudoresActivos.push({ cliente: v.cliente, debeUsd: v.deudaUsd });
+
+                listaDeudores.innerHTML += `
+                    <div class="list-item-custom d-flex justify-content-between align-items-center border-danger border-opacity-25">
+                        <div>
+                            <strong class="text-white">👤 ${v.cliente}</strong><br>
+                            <small class="text-white-50">${v.modelo} (Cant: ${v.cantidad})${textoCajaInfo}</small><br>
+                            <small class="text-muted">Deuda Inicial: $${formatearMonto(v.deudaOriginalUsd)}</small>
+                        </div>
+                        <div class="text-end">
+                            <span class="badge bg-danger bg-opacity-10 text-danger mb-2 d-block fw-bold fs-6">Falta: $${formatearMonto(v.deudaUsd)}</span>
+                            <button class="btn btn-sm btn-success py-1 px-3 rounded-2 fw-semibold" style="font-size:0.75rem;" onclick="liquidarDeuda(${v.id})">Cobrar</button>
+                        </div>
+                    </div>`;
+            }
+
+            listadoPagos.forEach(p => {
+                const isRegalo = p.destino === 'regalo';
+                const badgeClass = isRegalo ? 'bg-obsequio' : (p.destino === 'ganancia' ? 'bg-ganancia' : 'bg-inversion');
+                const labelDestino = isRegalo ? 'Obsequio 🎁' : (p.destino === 'ganancia' ? 'Ganancia' : 'Inversión');
+                
+                let desgloseMonto = "";
+                if (isRegalo) {
+                    desgloseMonto = `<span class="text-muted" style="text-decoration: line-through;">$${formatearMonto(v.precioRegaloComercial)}</span> <span style="color:#c084fc;">$0.00</span>`;
+                } else {
+                    desgloseMonto = p.moneda === 'BS' 
+                        ? `+ ${formatearMonto(p.monto)} Bs. <span class="text-warning">($${formatearMonto(p.montoUsd)})</span>`
+                        : `+ $${formatearMonto(p.monto)}`;
+                }
+                
+                historialVentas.innerHTML += `
+                    <div class="list-item-custom d-flex justify-content-between align-items-center">
+                        <div>
+                            <strong class="text-white">${v.cliente}</strong> <span class="text-muted" style="font-size:0.85rem;">- ${v.modelo} (x${v.cantidad})${textoCajaInfo}</span><br>
+                            <div class="mt-2 d-flex gap-1 align-items-center">
+                                <span class="badge-metodo">${p.metodo}</span> 
+                                <span class="badge-destino ${badgeClass}">${labelDestino}</span>
+                            </div>
+                            <div class="txt-fecha">🕒 ${p.fecha}</div>
+                        </div>
+                        <span class="fw-bold text-success fs-6">${desgloseMonto}</span>
+                    </div>`;
+            });
+        });
+
+        globalFondoInversionBs = fondoInversionBs;
+        globalFondoInversionUsd = fondoInversionUsd;
+        globalFondoGananciaBs = fondoGananciaBs;
+        globalFondoGananciaUsd = fondoGananciaUsd;
+
+        if(listaDeudores.innerHTML === '') listaDeudores.innerHTML = '<p class="text-muted small text-center mb-0 py-2">🎉 No hay deudores activos en este momento.</p>';
+        if(historialVentas.innerHTML === '') historialVentas.innerHTML = '<p class="text-muted small text-center mb-0 py-2">Sin movimientos registrados.</p>';
+
+        document.getElementById('txtFondoInversion').innerText = `${formatearMonto(fondoInversionBs)} Bs.`;
+        document.getElementById('txtFondoGanancia').innerText = `${formatearMonto(fondoGananciaBs)} Bs.`;
+        document.getElementById('txtInversionUsd').innerText = `$${formatearMonto(fondoInversionUsd)}`;
+        document.getElementById('txtGananciaUsd').innerText = `$${formatearMonto(fondoGananciaUsd)}`;
+        document.getElementById('txtTotalDeudaUsd').innerText = `$${formatearMonto(acumuladoDeudaUsd)}`;
+
+        let pctBs = metaBs > 0 ? (fondoInversionBs / metaBs) * 100 : 0;
+        if(pctBs > 100) pctBs = 100;
+        document.getElementById('barraProgreso').style.width = `${pctBs}%`;
+        document.getElementById('txtPorcentajeDual').innerText = `${pctBs.toFixed(0)}% (${formatearEntero(fondoInversionBs)} / ${formatearEntero(metaBs)} Bs.) | Meta $: $${formatearEntero(metaUsd)}`;
+
+        // RENDERIZADO CORREGIDO: Inyección de parámetros string y numéricos limpios sin saltos accidentales
+        if (cierresGuardados.length === 0) {
+            historialCierresGuardados.innerHTML = '<p class="text-muted small text-center mb-0 py-2">No has guardado ningún cierre de ciclo aún.</p>';
+        } else {
+            cierresGuardados.forEach(c => {
+                let deudoresHtml = '';
+                
+                if (c.deudores && c.deudores.length > 0) {
+                    c.deudores.forEach(d => {
+                        deudoresHtml += `
+                            <span class="deudor-tag-cierre">
+                                👤 ${d.cliente} ($${formatearMonto(d.debeUsd)})
+                                <button type="button" class="btn-check-cierre" onclick="saldarDeudaCierreArchivado(${c.id}, '${d.idDeudor}', '${d.cliente}')" title="Marcar como pagado">✓</button>
+                            </span>`;
+                    });
+                } else {
+                    deudoresHtml = '<span class="text-success fw-bold">Ninguno 🎉 (¡Todo Cobrado!)</span>';
+                }
+
+                let gBs = c.gananciaBs !== undefined ? c.gananciaBs : 0;
+                let gUsd = c.gananciaUsd !== undefined ? c.gananciaUsd : 0;
+                
+                let mBsCierre = c.metaBsCierre !== undefined ? c.metaBsCierre : 0;
+                let mUsdCierre = c.metaUsdCierre !== undefined ? c.metaUsdCierre : 0;
+
+                let logroBs = c.inversionBs >= mBsCierre ? "✅ Cumplida" : "❌ No alcanzada";
+
+                historialCierresGuardados.innerHTML += `
+                    <div class="box-historial-guardado">
+                        <div class="d-flex justify-content-between border-bottom border-secondary border-opacity-50 pb-1 mb-2">
+                            <span class="fw-bold text-warning" style="font-size:0.85rem;">📁 Ciclo: ${c.fecha}</span>
+                            <span class="text-white-50 small">Stock restante: <b>${c.relojesRestantes} u.</b></span>
+                        </div>
+                        <div class="row g-2 small mb-2 text-center">
+                            <div class="col-6 border-end border-secondary border-opacity-25 text-start">
+                                <span class="text-info fw-semibold d-block" style="font-size:0.75rem;">💰 INVERSIÓN ALCANZADA</span>
+                                <span class="text-white d-block fw-bold">${formatearMonto(c.inversionBs)} Bs.</span>
+                                <span class="text-white-50 d-block mb-1">$${formatearMonto(c.inversionUsd)}</span>
+                                <div class="p-1 px-2 rounded bg-dark bg-opacity-50 border border-secondary border-opacity-25 mt-1" style="font-size: 0.7 railsrem;">
+                                    <span class="text-white-50 d-block">Meta: ${formatearEntero(mBsCierre)} Bs. / $${formatearEntero(mUsdCierre)}</span>
+                                    <span class="${c.inversionBs >= mBsCierre ? 'text-success' : 'text-warning'} fw-medium">${logroBs}</span>
+                                </div>
+                            </div>
+                            <div class="col-6 text-start ps-3">
+                                <span class="text-success fw-semibold d-block" style="font-size:0.75rem;">📈 GANANCIA OBTENIDA</span>
+                                <span class="text-success d-block fw-bold">${formatearMonto(gBs)} Bs.</span>
+                                <span class="text-success d-block opacity-75">$${formatearMonto(gUsd)}</span>
+                            </div>
+                        </div>
+                        <div class="small text-white-50 border-top border-secondary border-opacity-25 pt-2 mt-1">
+                            <span class="text-danger fw-semibold d-block mb-1">Quedaron debiendo:</span>
+                            <div class="d-flex flex-wrap gap-1">${deudoresHtml}</div>
+                        </div>
+                    </div>`;
+            });
+        }
+    }
+
+    document.getElementById('metodo').addEventListener('change', alternarCamposForm);
+
+    actualizarSelectModelos();
+    alternarCamposForm();
+    renderizar();
+</script>
+
+</body>
+</html>
