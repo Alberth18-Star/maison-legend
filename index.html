@@ -425,6 +425,15 @@
                 </select>
             </div>
 
+            <!-- Fecha prevista de pago (solo para deudas) -->
+            <div class="mb-3" id="divFechaPago" style="display: none;">
+                <label class="form-label small fw-bold text-warning mb-1">📅 Fecha prevista de pago</label>
+                <select id="fechaPagoPrevista" class="form-select">
+                    <option value="quince">El 15 del mes (quince)</option>
+                    <option value="ultimo">El último día del mes</option>
+                </select>
+            </div>
+
             <!-- ENTRADAS DE DINERO -->
             <div class="row g-2 mb-3" id="contenedorPrecios">
                 <div class="col-6" id="colBsReal">
@@ -485,6 +494,12 @@
     
     let metaBs = parseFloat(localStorage.getItem('meta_solo_bs')) || 5000;
     let metaUsd = parseFloat(localStorage.getItem('meta_usd_relojes')) || 100;
+
+    function esc(text) {
+        const d = document.createElement('div');
+        d.textContent = text;
+        return d.innerHTML;
+    }
 
     let globalFondoInversionBs = 0;
     let globalFondoInversionUsd = 0;
@@ -613,12 +628,14 @@
         const labelEqUsd = document.getElementById('labelEqUsd');
         const montoInput = document.getElementById('montoInput');
         const montoUsdInput = document.getElementById('montoUsdInput');
+        const divFechaPago = document.getElementById('divFechaPago');
 
         if (condicion === 'pago_completo') {
             divMetodo.style.display = "block";
             divDestino.style.display = "block";
             colUsdReal.style.display = "block";
             montoUsdInput.removeAttribute('disabled');
+            divFechaPago.style.display = "none";
             
             const metodo = document.getElementById('metodo').value;
             if (metodo === 'Efectivo $') {
@@ -638,6 +655,7 @@
             montoUsdInput.removeAttribute('disabled');
             montoInput.removeAttribute('required');
             labelEqUsd.innerText = "Precio Total (Deuda $)";
+            divFechaPago.style.display = "block";
         } else if (condicion === 'regalo') {
             divMetodo.style.display = "none";
             divDestino.style.display = "none";
@@ -645,6 +663,7 @@
             colUsdReal.style.display = "none";
             montoInput.removeAttribute('required');
             montoUsdInput.setAttribute('disabled', 'disabled');
+            divFechaPago.style.display = "none";
         }
         autoCalcularMontoVenta();
     }
@@ -739,6 +758,7 @@
         const cantidad = parseInt(document.getElementById('cantidad').value) || 1;
         const condicion = document.getElementById('condicion').value;
         const usoCaja = document.getElementById('usoCaja').value;
+        const fechaPagoPrevista = condicion === 'debe' ? document.getElementById('fechaPagoPrevista').value : null;
         
         if (!modelo || !inventario[modelo]) {
             alert("Por favor introduce inventario primero.");
@@ -768,6 +788,7 @@
             deudaOriginalUsd: condicion === 'debe' ? valorUsd : 0,
             deudaUsd: condicion === 'debe' ? valorUsd : 0,
             precioRegaloComercial: condicion === 'regalo' ? ((precioOriginalUnitario + (usoCaja === 'si' ? Math.max(0, inventarioCajas.precio) : 0)) * cantidad) : 0,
+            fechaPagoPrevista: fechaPagoPrevista,
             pagos: []
         };
 
@@ -864,6 +885,35 @@
         renderizar();
     }
 
+    function eliminarVenta(id) {
+        const venta = ventas.find(v => v.id === id);
+        if (!venta) return;
+
+        if (!confirm(`¿Eliminar la venta de ${esc(venta.cliente)}?\n\nSe devolverá el stock:\n- ${venta.cantidad} reloj(es) de "${esc(venta.modelo)}"\n${venta.usoCaja === 'si' || venta.usoCaja === 'cortesia' ? '- 1 caja por reloj' : '- Sin cajas'}\n\nEsta acción no se puede deshacer.`)) {
+            return;
+        }
+
+        // Devolver stock de relojes
+        if (inventario[venta.modelo]) {
+            inventario[venta.modelo].stock += venta.cantidad;
+        }
+
+        // Devolver stock de cajas si las usó
+        if (venta.usoCaja === 'si' || venta.usoCaja === 'cortesia') {
+            inventarioCajas.stock += venta.cantidad;
+        }
+
+        localStorage.setItem('inventario_relojes', JSON.stringify(inventario));
+        localStorage.setItem('inventario_cajas', JSON.stringify(inventarioCajas));
+
+        // Eliminar la venta
+        ventas = ventas.filter(v => v.id !== id);
+        localStorage.setItem('ventas_relojes_solo_bs', JSON.stringify(ventas));
+
+        actualizarSelectModelos();
+        renderizar();
+    }
+
     function renderizar() {
         document.getElementById('inputMeta').value = metaBs;
         document.getElementById('inputMetaUsd').value = metaUsd;
@@ -940,16 +990,21 @@
                 
                 globalListaDeudoresActivos.push({ cliente: v.cliente, debeUsd: v.deudaUsd });
 
+                const fechaLabel = v.fechaPagoPrevista === 'quince' ? '15 del mes (quince)'
+                    : (v.fechaPagoPrevista === 'ultimo' ? 'Último día del mes' : '—');
+
                 listaDeudores.innerHTML += `
                     <div class="list-item-custom d-flex justify-content-between align-items-center border-danger border-opacity-25">
                         <div>
-                            <strong class="text-white">👤 ${v.cliente}</strong><br>
-                            <small class="text-white-50">${v.modelo} (Cant: ${v.cantidad})${textoCajaInfo}</small><br>
+                            <strong class="text-white">👤 ${esc(v.cliente)}</strong><br>
+                            <small class="text-white-50">${esc(v.modelo)} (Cant: ${v.cantidad})${textoCajaInfo}</small><br>
                             <small class="text-muted">Deuda Inicial: $${formatearMonto(v.deudaOriginalUsd)}</small>
+                            <small class="text-info d-block mt-1">📅 Pago previsto: ${fechaLabel}</small>
                         </div>
                         <div class="text-end">
                             <span class="badge bg-danger bg-opacity-10 text-danger mb-2 d-block fw-bold fs-6">Falta: $${formatearMonto(v.deudaUsd)}</span>
                             <button class="btn btn-sm btn-success py-1 px-3 rounded-2 fw-semibold" style="font-size:0.75rem;" onclick="liquidarDeuda(${v.id})">Cobrar</button>
+                            <button class="btn btn-sm btn-danger py-1 px-3 rounded-2 fw-semibold" style="font-size:0.75rem; margin-left: 6px;" onclick="eliminarVenta(${v.id})" title="Eliminar venta y devolver stock">✕</button>
                         </div>
                     </div>`;
             }
